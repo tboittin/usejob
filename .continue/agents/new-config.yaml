@@ -1,0 +1,50 @@
+name: Local Config
+version: 0.0.1
+schema: v1
+
+models:
+  - name: "Qwen3 Coder 30B (Chat)"
+    provider: ollama
+    model: "qwen3-coder:30b"
+    apiBase: "http://172.24.112.1:11434"
+    contextLength: 64000
+    systemMessage: "Tu es un expert en programmation. Réponds de manière concise."
+    roles:
+      - chat
+      - edit
+
+  - name: "Qwen 2.5 Coder 7B (Frappe)"
+    provider: ollama
+    model: "qwen2.5-coder:7b"
+    apiBase: "http://172.24.112.1:11434"
+    roles:
+      - autocomplete
+    autocompleteOptions:
+      debounceDelay: 50
+      maxPromptTokens: 1024
+      prefixPercentage: 0.5
+      useCache: true
+      useImports: true
+      useRecentlyEdited: true
+      useRecentlyOpened: true
+      onlyMyCode: false
+
+  - name: "Nomic Embed Text"
+    provider: ollama
+    model: "nomic-embed-text"
+    apiBase: "http://172.24.112.1:11434"
+    roles:
+      - embed
+
+  - name: "Autodetect"
+    provider: ollama
+    model: "AUTODETECT"
+    apiBase: "http://172.24.112.1:11434"
+
+mcpServers:
+  - name: "My Filesystem"
+    command: "npx"
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-filesystem@latest"
+      - "/home/thomas/usejob"
